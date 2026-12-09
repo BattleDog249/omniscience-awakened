@@ -31,7 +31,7 @@
   "config.generic.misc.remove_blindness.title": "Remove Blindness",
   "config.generic.misc.remove_blindness.tooltip": "Removes the blindness effect fog",
   "config.generic.misc.expose_barriers.title": "Expose Barrier Blocks",
-  "config.generic.misc.expose_barriers.tooltip": "Will highlight barrier blocks without\nthe need to hold a barrier item or be\nin Creative mode",
+  "config.generic.misc.expose_barriers.tooltip": "Reveals barrier blocks in survival mode.",
   "config.generic.misc.name_tags.title": "Force Render Name Tags",
   "config.generic.misc.name_tags.tooltip": "Forces name tags to render.\nAlways = Force all name tags to render.\nSneaking = Render name tags of sneaking players.\nNone = Vanilla name tag rendering.",
   "config.generic.misc.name_tags.option.never": "None",
