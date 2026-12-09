@@ -24,7 +24,7 @@ import net.minecraft.world.level.material.FogType;
 public abstract class BlindnessFogMixin {
 
     @Inject(at = @At("HEAD"), method = "isApplicable", cancellable = true)
-    private void onIsApplicable(FogType fogType, Entity entity, CallbackInfoReturnable<Boolean> info) {
+    private void onIsApplicable(FogType fogType, Entity entity, CallbackInfoReturnable<Boolean> cir) {
         Config config = ConfigManager.getConfig();
         if (!config.isEnabled() || !config.removeBlindnessEffect) {
             return;
@@ -32,7 +32,7 @@ public abstract class BlindnessFogMixin {
 
         // Cast to Object: required so the compiler doesn't reject the instanceof
         if ((Object) this instanceof BlindnessFogEnvironment) {
-            info.setReturnValue(false);
+            cir.setReturnValue(false);
         }
     }
 

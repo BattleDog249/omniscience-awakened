@@ -33,14 +33,14 @@ public abstract class EntityVisibilityMixin implements EntityMixinAccess {
     }
 
     @Inject(at = @At("HEAD"), method = "isInvisibleTo", cancellable = true)
-    private void onIsInvisibleTo(Player player, CallbackInfoReturnable<Boolean> info) {
+    private void onIsInvisibleTo(Player player, CallbackInfoReturnable<Boolean> cir) {
         if (ConfigManager.getConfig().isEnabled()) {
             if (ConfigManager.getConfig().isGroupTargeted(entityTargetGroup)) {
-                info.setReturnValue(false);
+                cir.setReturnValue(false);
             }
         } else if (player.isSpectator()) {
             // Please fix me: Find another way to hide invisible entities in replay of ReplayMod
-            info.setReturnValue(true);
+            cir.setReturnValue(true);
         }
     }
 }
