@@ -27,7 +27,7 @@ import net.minecraft.resources.Identifier;
  * Ensures invisible sheep wool is rendered correctly when animal targets are revealed.
  */
 @Mixin(SheepWoolLayer.class)
-public class InvisibleSheepWoolMixin {
+public abstract class InvisibleSheepWoolMixin {
     @Shadow @Final private static Identifier SHEEP_WOOL_LOCATION;
     @Shadow @Final private static Identifier BABY_SHEEP_WOOL_LOCATION;
     @Shadow @Final private EntityModel<SheepRenderState> adultModel;

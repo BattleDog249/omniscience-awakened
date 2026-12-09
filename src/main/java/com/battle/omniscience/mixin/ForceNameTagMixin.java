@@ -15,7 +15,7 @@ import net.minecraft.client.renderer.entity.LivingEntityRenderer;
  * Forces player name tags to render when the corresponding config mode is enabled.
  */
 @Mixin(LivingEntityRenderer.class)
-public class ForceNameTagMixin {
+public abstract class ForceNameTagMixin {
 
     @Inject(
         at = @At("HEAD"),

@@ -13,7 +13,7 @@ import net.minecraft.client.model.geom.ModelPart;
  * Adjusts transparency of model part rendering for revealed invisible entities.
  */
 @Mixin(ModelPart.class)
-public class ModelPartAlphaMixin {
+public abstract class ModelPartAlphaMixin {
 
     @ModifyVariable(at = @At("HEAD"), method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V", ordinal = 2, argsOnly = true)
     private int onRender(int color) {

@@ -13,7 +13,7 @@ import net.minecraft.client.Minecraft;
  * Forces glowing for invisible entities according to the configured glow mode.
  */
 @Mixin(Minecraft.class)
-public class EntityGlowMixin {
+public abstract class EntityGlowMixin {
     @Inject(at = @At("HEAD"), method = "shouldEntityAppearGlowing", cancellable = true)
     private void onShouldEntityAppearGlowing(net.minecraft.world.entity.Entity entity,
             CallbackInfoReturnable<Boolean> info) {

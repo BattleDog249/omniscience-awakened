@@ -18,7 +18,7 @@ import net.minecraft.client.renderer.fog.environment.MobEffectFogEnvironment;
  * (e.g. {@code DarknessFogEnvironment}).
  */
 @Mixin(MobEffectFogEnvironment.class)
-public class BlindnessFogMixin {
+public abstract class BlindnessFogMixin {
 
     @Inject(at = @At("HEAD"), method = "isApplicable", cancellable = true)
     private void onIsApplicable(net.minecraft.world.level.material.FogType fogType,
