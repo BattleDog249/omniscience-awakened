@@ -2,22 +2,19 @@ package com.battle.omniscience.util;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ambient.AmbientCreature;
+import net.minecraft.world.entity.animal.AgeableWaterCreature;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.allay.Allay;
 import net.minecraft.world.entity.animal.fish.WaterAnimal;
 import net.minecraft.world.entity.animal.golem.AbstractGolem;
-import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.decoration.ArmorStand;
-import net.minecraft.world.entity.decoration.painting.Painting;
-import net.minecraft.world.entity.monster.Ghast;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.monster.Phantom;
+import net.minecraft.world.entity.decoration.HangingEntity;
+import net.minecraft.world.entity.decoration.Mannequin;
+import net.minecraft.world.entity.monster.Enemy;
 //? if >=26.2 {
- import net.minecraft.world.entity.monster.cubemob.Slime;
- //?} else {
-/*import net.minecraft.world.entity.monster.Slime;
-*///?}
-import net.minecraft.world.entity.npc.villager.Villager;
-import net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader;
+ import net.minecraft.world.entity.monster.cubemob.SulfurCube;
+ //?}
+import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 
 /**
@@ -40,22 +37,24 @@ public class EntityTargetGroup {
 
         if (entity instanceof Player) {
             entityGroup = EntityTargetGroup.PLAYER;
-        } else if (entity instanceof Monster
-                || entity instanceof Slime
-                || entity instanceof Ghast
-                || entity instanceof Phantom
-                || entity instanceof EnderDragon) {
+        } else if (entity instanceof Enemy) {
             entityGroup = EntityTargetGroup.MONSTER;
-        } else if (entity instanceof WanderingTrader
-                || entity instanceof Villager) {
+        } else if (entity instanceof AbstractVillager) {
             entityGroup = EntityTargetGroup.VILLAGER;
         } else if (entity instanceof Animal
                 || entity instanceof WaterAnimal
+                || entity instanceof AgeableWaterCreature
+                || entity instanceof Allay
                 || entity instanceof AbstractGolem
-                || entity instanceof AmbientCreature) {
+                || entity instanceof AmbientCreature
+                //? if >=26.2 {
+                || entity instanceof SulfurCube
+                //?}
+                ) {
             entityGroup = EntityTargetGroup.ANIMAL;
         } else if (entity instanceof ArmorStand
-                || entity instanceof Painting) {
+                || entity instanceof HangingEntity
+                || entity instanceof Mannequin) {
             entityGroup = EntityTargetGroup.OBJECT;
         }
 

@@ -9,7 +9,7 @@ pluginManagement {
 
 plugins {
     // Check the latest version on https://stonecutter.kikugie.dev/blog/changes/0.10
-    id("dev.kikugie.stonecutter") version "0.10"
+    id("dev.kikugie.stonecutter") version "0.10.1"
 
     // Used for cross-compat for 26.1+ and older versions (https://codeberg.org/KikuGie/loom-back-compat)
     id("dev.kikugie.loom-back-compat") version "0.4.3"
@@ -22,7 +22,7 @@ plugins {
 stonecutter {
     create(rootProject) {
         // See https://stonecutter.kikugie.dev/wiki/v2/guides/tools/minecraft-changes
-        versions("26.1", "26.2", "26.3")
+        versions("26.1", "26.2", "26.3", "26.4")
     }
 }
 
