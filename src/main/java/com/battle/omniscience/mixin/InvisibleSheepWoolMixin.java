@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.battle.omniscience.config.Config;
 import com.battle.omniscience.config.ConfigManager;
 import com.battle.omniscience.util.EntityTargetGroup;
 
@@ -39,11 +40,12 @@ public abstract class InvisibleSheepWoolMixin {
             cancellable = true)
     private void onSubmit(PoseStack matrixStack, net.minecraft.client.renderer.SubmitNodeCollector submitNodeCollector, int light,
             SheepRenderState sheepRenderState, float f, float g, CallbackInfo ci) {
-        if (!ConfigManager.getConfig().isEnabled()) {
+        Config config = ConfigManager.getConfig();
+        if (!config.isEnabled()) {
             return;
         }
 
-        if (!ConfigManager.getConfig().isGroupTargeted(EntityTargetGroup.ANIMAL)) {
+        if (!config.isGroupTargeted(EntityTargetGroup.ANIMAL)) {
             return;
         }
 
@@ -51,7 +53,7 @@ public abstract class InvisibleSheepWoolMixin {
             return;
         }
 
-        if (!(sheepRenderState.isInvisible || sheepRenderState.isInvisibleToPlayer)) {
+        if (!sheepRenderState.isInvisible) {
             return;
         }
 
