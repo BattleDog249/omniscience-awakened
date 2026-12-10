@@ -1,12 +1,14 @@
 package com.battle.omniscience.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.battle.omniscience.access.EntityMixinAccess;
+import com.battle.omniscience.config.Config;
 import com.battle.omniscience.config.ConfigManager;
 import com.battle.omniscience.util.EntityTargetGroup;
 
@@ -20,6 +22,7 @@ import net.minecraft.world.level.Level;
  */
 @Mixin(Entity.class)
 public abstract class EntityVisibilityMixin implements EntityMixinAccess {
+    @Unique
     private int entityTargetGroup;
 
     @Override
@@ -34,11 +37,15 @@ public abstract class EntityVisibilityMixin implements EntityMixinAccess {
 
     @Inject(at = @At("HEAD"), method = "isInvisibleTo", cancellable = true)
     private void onIsInvisibleTo(Player player, CallbackInfoReturnable<Boolean> cir) {
-        if (ConfigManager.getConfig().isEnabled()) {
-            if (ConfigManager.getConfig().isGroupTargeted(entityTargetGroup)) {
+        Config config = ConfigManager.getConfig();
+        if (config.isEnabled()) {
+            if (config.isGroupTargeted(entityTargetGroup)) {
                 cir.setReturnValue(false);
             }
-        } else if (player.isSpectator()) {
+            return;
+        }
+
+        if (player.isSpectator()) {
             // Please fix me: Find another way to hide invisible entities in replay of ReplayMod
             cir.setReturnValue(true);
         }
