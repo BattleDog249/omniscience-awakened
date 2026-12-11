@@ -18,6 +18,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 *///?}
 import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.layers.SheepWoolLayer;
 import net.minecraft.client.renderer.entity.state.SheepRenderState;
@@ -38,8 +39,8 @@ public abstract class InvisibleSheepWoolMixin {
             at = @At("HEAD"),
             method = "submit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/SheepRenderState;FF)V",
             cancellable = true)
-    private void onSubmit(PoseStack matrixStack, net.minecraft.client.renderer.SubmitNodeCollector submitNodeCollector, int light,
-            SheepRenderState sheepRenderState, float f, float g, CallbackInfo ci) {
+    private void onSubmit(PoseStack matrixStack, SubmitNodeCollector submitNodeCollector, int light,
+            SheepRenderState sheepRenderState, float tickDelta, float animationTime, CallbackInfo ci) {
         Config config = ConfigManager.getConfig();
         if (!config.isEnabled()) {
             return;
@@ -57,8 +58,9 @@ public abstract class InvisibleSheepWoolMixin {
             return;
         }
 
-        EntityModel<SheepRenderState> model = sheepRenderState.isBaby ? this.babyModel : this.adultModel;
-        Identifier location = sheepRenderState.isBaby ? BABY_SHEEP_WOOL_LOCATION : SHEEP_WOOL_LOCATION;
+        boolean isBaby = sheepRenderState.isBaby;
+        EntityModel<SheepRenderState> model = isBaby ? this.babyModel : this.adultModel;
+        Identifier location = isBaby ? BABY_SHEEP_WOOL_LOCATION : SHEEP_WOOL_LOCATION;
         int color = sheepRenderState.getWoolColor() & 0x26FFFFFF;
         int overlay = LivingEntityRenderer.getOverlayCoords(sheepRenderState, 0.0f);
 
@@ -68,11 +70,11 @@ public abstract class InvisibleSheepWoolMixin {
         model.renderToBuffer(matrixStack, vertexConsumer2, light, overlay, color);
         *///?}
         //? if >=26.2 <26.3 {
-        /*submitNodeCollector.order(sheepRenderState.isBaby ? 1 : 0)
+        /*submitNodeCollector.order(isBaby ? 1 : 0)
                 .submitModel(model, sheepRenderState, matrixStack, RenderTypes.entityTranslucent(location), light, overlay, color, null, sheepRenderState.outlineColor, null);
         *///?}
         //? if >=26.3 {
-        submitNodeCollector.order(sheepRenderState.isBaby ? 1 : 0)
+        submitNodeCollector.order(isBaby ? 1 : 0)
                 .submitModel(model, sheepRenderState, matrixStack, RenderTypes.entityTranslucent(location), light, overlay, color, null, sheepRenderState.outlineColor);
         //?}
         ci.cancel();

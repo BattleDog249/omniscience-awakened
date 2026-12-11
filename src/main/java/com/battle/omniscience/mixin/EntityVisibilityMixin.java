@@ -31,7 +31,7 @@ public abstract class EntityVisibilityMixin implements EntityMixinAccess {
     }
 
     @Inject(at = @At("RETURN"), method = "<init>")
-    private void onInit(EntityType<?> type, Level world, CallbackInfo info) {
+    private void onInit(EntityType<?> type, Level world, CallbackInfo ci) {
         entityTargetGroup = EntityTargetGroup.getEntityGroup((Entity) (Object) this);
     }
 
