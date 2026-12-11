@@ -9,14 +9,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.battle.omniscience.config.Config;
 import com.battle.omniscience.config.ConfigManager;
+import com.battle.omniscience.util.ColorUtil;
 import com.battle.omniscience.util.EntityTargetGroup;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-//? if <26.2 {
-/*import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
-*///?}
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -39,43 +35,31 @@ public abstract class InvisibleSheepWoolMixin {
             at = @At("HEAD"),
             method = "submit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/SheepRenderState;FF)V",
             cancellable = true)
-    private void onSubmit(PoseStack matrixStack, SubmitNodeCollector submitNodeCollector, int light,
-            SheepRenderState sheepRenderState, float tickDelta, float animationTime, CallbackInfo ci) {
+    private void onSubmit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords,
+            SheepRenderState sheepRenderState, float yRot, float xRot, CallbackInfo ci) {
         Config config = ConfigManager.getConfig();
-        if (!config.isEnabled()) {
-            return;
-        }
-
-        if (!config.isGroupTargeted(EntityTargetGroup.ANIMAL)) {
-            return;
-        }
-
-        if (sheepRenderState.isSheared) {
-            return;
-        }
-
-        if (!sheepRenderState.isInvisible) {
+        if (!config.isEnabled()
+                || !config.isGroupTargeted(EntityTargetGroup.ANIMAL)
+                || sheepRenderState.isSheared
+                || !sheepRenderState.isInvisible) {
             return;
         }
 
         boolean isBaby = sheepRenderState.isBaby;
         EntityModel<SheepRenderState> model = isBaby ? this.babyModel : this.adultModel;
         Identifier location = isBaby ? BABY_SHEEP_WOOL_LOCATION : SHEEP_WOOL_LOCATION;
-        int color = sheepRenderState.getWoolColor() & 0x26FFFFFF;
+        int alpha = Math.round(config.alpha * 255f);
+        int color = ColorUtil.withAlpha(sheepRenderState.getWoolColor(), alpha);
         int overlay = LivingEntityRenderer.getOverlayCoords(sheepRenderState, 0.0f);
+        int order = isBaby ? 1 : 0;
 
-        //? if <26.2 {
-        /*MultiBufferSource.BufferSource entityVertexConsumers = Minecraft.getInstance().renderBuffers().bufferSource();
-        VertexConsumer vertexConsumer2 = entityVertexConsumers.getBuffer(RenderTypes.entityTranslucentCullItemTarget(location));
-        model.renderToBuffer(matrixStack, vertexConsumer2, light, overlay, color);
-        *///?}
-        //? if >=26.2 <26.3 {
-        /*submitNodeCollector.order(isBaby ? 1 : 0)
-                .submitModel(model, sheepRenderState, matrixStack, RenderTypes.entityTranslucent(location), light, overlay, color, null, sheepRenderState.outlineColor, null);
+        //? if <26.3 {
+        /*submitNodeCollector.order(order)
+                .submitModel(model, sheepRenderState, poseStack, RenderTypes.entityTranslucent(location), lightCoords, overlay, color, null, sheepRenderState.outlineColor, null);
         *///?}
         //? if >=26.3 {
-        submitNodeCollector.order(isBaby ? 1 : 0)
-                .submitModel(model, sheepRenderState, matrixStack, RenderTypes.entityTranslucent(location), light, overlay, color, null, sheepRenderState.outlineColor);
+        submitNodeCollector.order(order)
+                .submitModel(model, sheepRenderState, poseStack, RenderTypes.entityTranslucent(location), lightCoords, overlay, color, null, sheepRenderState.outlineColor);
         //?}
         ci.cancel();
     }
