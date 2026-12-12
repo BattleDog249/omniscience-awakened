@@ -48,8 +48,7 @@ public abstract class InvisibleSheepWoolMixin {
         boolean isBaby = sheepRenderState.isBaby;
         EntityModel<SheepRenderState> model = isBaby ? this.babyModel : this.adultModel;
         Identifier location = isBaby ? BABY_SHEEP_WOOL_LOCATION : SHEEP_WOOL_LOCATION;
-        int alpha = Math.round(config.alpha * 255f);
-        int color = ColorUtil.withAlpha(sheepRenderState.getWoolColor(), alpha);
+        int color = ColorUtil.withAlpha(sheepRenderState.getWoolColor(), config.getAlphaByte());
         int overlay = LivingEntityRenderer.getOverlayCoords(sheepRenderState, 0.0f);
         int order = isBaby ? 1 : 0;
 

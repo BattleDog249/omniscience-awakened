@@ -50,6 +50,13 @@ public class Config {
         return (int) (alpha * 100);
     }
 
+    /**
+     * Returns the configured alpha as a 0-255 byte value for packed ARGB colors.
+     */
+    public int getAlphaByte() {
+        return Math.round(alpha * 255f);
+    }
+
     public void setForceRenderNameTags(int i) {
         if (i >= 0 && i < ForceRenderNameTagsStrings.length) {
             forceRenderNameTags = i;

@@ -4,6 +4,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
+import com.battle.omniscience.config.Config;
 import com.battle.omniscience.config.ConfigManager;
 import com.battle.omniscience.util.ColorUtil;
 
@@ -17,14 +18,14 @@ public abstract class ModelPartAlphaMixin {
 
     @ModifyVariable(at = @At("HEAD"), method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V", ordinal = 2, argsOnly = true)
     private int onRender(int color) {
-        if (!ConfigManager.getConfig().isEnabled()) {
+        Config config = ConfigManager.getConfig();
+        if (!config.isEnabled()) {
             return color;
         }
 
         int alpha = (color >> 24) & 0xFF;
         if (alpha != 0xFF) {
-            int newAlpha = Math.round(ConfigManager.getConfig().alpha * 255f);
-            return ColorUtil.withAlpha(color, newAlpha);
+            return ColorUtil.withAlpha(color, config.getAlphaByte());
         }
 
         return color;
