@@ -20,7 +20,7 @@ import net.minecraft.world.entity.player.Player;
 /**
  * Utility helper for mapping entities to configured target groups.
  */
-public class EntityTargetGroup {
+public final class EntityTargetGroup {
     // Bitmask values for entity target categories.
     public static final int ALL = 1;
     public static final int PLAYER = 2;
@@ -32,15 +32,22 @@ public class EntityTargetGroup {
     // Mask of all valid target-group bits (ALL through OBJECT).
     public static final int GROUP_MASK = ALL | PLAYER | MONSTER | VILLAGER | ANIMAL | OBJECT;
 
-    public static int getEntityGroup(Entity entity) {
-        int entityGroup = 0;
+    private EntityTargetGroup() {
+    }
 
+    /**
+     * Determines the target group an entity belongs to.
+     *
+     * @param entity the entity to classify
+     * @return the bitmask for the entity's target group, or 0 if it belongs to no group
+     */
+    public static int getEntityGroup(Entity entity) {
         if (entity instanceof Player) {
-            entityGroup = EntityTargetGroup.PLAYER;
+            return PLAYER;
         } else if (entity instanceof Enemy) {
-            entityGroup = EntityTargetGroup.MONSTER;
+            return MONSTER;
         } else if (entity instanceof AbstractVillager) {
-            entityGroup = EntityTargetGroup.VILLAGER;
+            return VILLAGER;
         } else if (entity instanceof Animal
                 || entity instanceof WaterAnimal
                 || entity instanceof AgeableWaterCreature
@@ -51,13 +58,13 @@ public class EntityTargetGroup {
                 || entity instanceof SulfurCube
                 //?}
                 ) {
-            entityGroup = EntityTargetGroup.ANIMAL;
+            return ANIMAL;
         } else if (entity instanceof ArmorStand
                 || entity instanceof HangingEntity
                 || entity instanceof Mannequin) {
-            entityGroup = EntityTargetGroup.OBJECT;
+            return OBJECT;
         }
 
-        return entityGroup;
+        return 0;
     }
 }
