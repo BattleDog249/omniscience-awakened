@@ -9,11 +9,13 @@ import org.apache.commons.io.FileUtils;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.battle.omniscience.Omniscience;
 
 import net.fabricmc.loader.api.FabricLoader;
 
 public class ConfigManager {
+    /** The name of the configuration file, relative to the config directory. */
+    private static final String CONFIG_FILE_NAME = "omniscience.json";
+
     /** Indicates whether the configuration subsystem has been initialized. */
     private static boolean initialized = false;
 
@@ -45,7 +47,7 @@ public class ConfigManager {
                 .excludeFieldsWithoutExposeAnnotation()
                 .create();
 
-        configFile = new File(FabricLoader.getInstance().getConfigDir().toFile(), Omniscience.CONFIG_FILE_NAME);
+        configFile = new File(FabricLoader.getInstance().getConfigDir().toFile(), CONFIG_FILE_NAME);
         readConfig(false);
 
         initialized = true;
