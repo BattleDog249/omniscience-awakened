@@ -21,21 +21,13 @@ import net.minecraft.network.chat.Component;
  * Builds the Cloth Config screen for Omniscience.
  */
 public class ScreenBuilder {
-    private static boolean configScreenOpened = false;
     private static SubCategoryListEntry subCatTargeted;
     private static SubCategoryListEntry subCatMisc;
-
-    public static boolean isConfigScreenOpened() {
-        return configScreenOpened;
-    }
 
     /**
      * Constructs the configuration screen and registers all config entries.
      */
     public static Screen buildConfigScreen(Screen parent) {
-
-        configScreenOpened = true;
-
         Config config = ConfigManager.getConfig();
         Config defaults = ConfigManager.getDefaults();
 
@@ -43,12 +35,7 @@ public class ScreenBuilder {
                 .setParentScreen(parent)
                 .setTitle(Component.literal(Omniscience.MOD_NAME))
                 .transparentBackground()
-                //.setDoesConfirmSave(true)
-                .setSavingRunnable(() -> {
-                    configScreenOpened = false;
-
-                    ConfigManager.writeConfig(true);
-                });
+                .setSavingRunnable(() -> ConfigManager.writeConfig(true));
 
         ConfigEntryBuilder entryBuilder = builder.entryBuilder();
         ConfigCategory catGeneric = builder.getOrCreateCategory(Component.translatable("config.generic.title"));
@@ -62,7 +49,6 @@ public class ScreenBuilder {
         // alpha
         IntSliderBuilder sliderAlpha = entryBuilder.startIntSlider(Component.translatable("config.generic.alpha.title"), config.getAlphaPercent(), 0, 100)
                 .setDefaultValue(defaults.getAlphaPercent())
-                //.setTooltip(Component.translatable("config.generic.alpha.tooltip"))
                 .setSaveConsumer(config::setAlphaPercent);
 
         // glow
@@ -71,44 +57,8 @@ public class ScreenBuilder {
                 .setTooltip(Component.translatable("config.generic.glow.tooltip"))
                 .setSaveConsumer(config::setInvisibleEntityGlow);
 
-        // all
-        BooleanToggleBuilder toggleTargetAll = entryBuilder.startBooleanToggle(Component.translatable("config.generic.targeted.all.title"), config.isGroupTargeted(EntityTargetGroup.ALL))
-                .setDefaultValue(defaults.isGroupTargeted(EntityTargetGroup.ALL))
-                //.setTooltip(Component.translatable("config.generic.targeted.all.tooltip"))
-                .setSaveConsumer(n -> config.setEntityTargetGroup(EntityTargetGroup.ALL, n));
-
-        // players
-        BooleanToggleBuilder toggleTargetPlayers = entryBuilder.startBooleanToggle(Component.translatable("config.generic.targeted.players.title"), config.isGroupTargeted(EntityTargetGroup.PLAYER))
-                .setDefaultValue(defaults.isGroupTargeted(EntityTargetGroup.PLAYER))
-                //.setTooltip(Component.translatable("config.generic.targeted.players.tooltip"))
-                .setSaveConsumer(n -> config.setEntityTargetGroup(EntityTargetGroup.PLAYER, n));
-
-        // monster
-        BooleanToggleBuilder toggleTargetMonster = entryBuilder.startBooleanToggle(Component.translatable("config.generic.targeted.monster.title"), config.isGroupTargeted(EntityTargetGroup.MONSTER))
-                .setDefaultValue(defaults.isGroupTargeted(EntityTargetGroup.MONSTER))
-                //.setTooltip(Component.translatable("config.generic.targeted.monster.tooltip"))
-                .setSaveConsumer(n -> config.setEntityTargetGroup(EntityTargetGroup.MONSTER, n));
-
-        // villager
-        BooleanToggleBuilder toggleTargetVillager = entryBuilder.startBooleanToggle(Component.translatable("config.generic.targeted.villager.title"), config.isGroupTargeted(EntityTargetGroup.VILLAGER))
-                .setDefaultValue(defaults.isGroupTargeted(EntityTargetGroup.VILLAGER))
-                //.setTooltip(Component.translatable("config.generic.targeted.villager.tooltip"))
-                .setSaveConsumer(n -> config.setEntityTargetGroup(EntityTargetGroup.VILLAGER, n));
-
-        // animals
-        BooleanToggleBuilder toggleTargetAnimals = entryBuilder.startBooleanToggle(Component.translatable("config.generic.targeted.animals.title"), config.isGroupTargeted(EntityTargetGroup.ANIMAL))
-                .setDefaultValue(defaults.isGroupTargeted(EntityTargetGroup.ANIMAL))
-                //.setTooltip(Component.translatable("config.generic.targeted.animals.tooltip"))
-                .setSaveConsumer(n -> config.setEntityTargetGroup(EntityTargetGroup.ANIMAL, n));
-
-        // objects
-        BooleanToggleBuilder toggleTargetObjects = entryBuilder.startBooleanToggle(Component.translatable("config.generic.targeted.objects.title"), config.isGroupTargeted(EntityTargetGroup.OBJECT))
-                .setDefaultValue(defaults.isGroupTargeted(EntityTargetGroup.OBJECT))
-                //.setTooltip(Component.translatable("config.generic.targeted.objects.tooltip"))
-                .setSaveConsumer(n -> config.setEntityTargetGroup(EntityTargetGroup.OBJECT, n));
-
         // force render name tags
-        SelectorBuilder<String> toggleForceRenderNameTags = entryBuilder.startSelector(Component.translatable("config.generic.misc.name_tags.title"), Config.ForceRenderNameTagsStrings, config.getForceRenderNameTagsString())
+        SelectorBuilder<String> selectorForceRenderNameTags = entryBuilder.startSelector(Component.translatable("config.generic.misc.name_tags.title"), Config.ForceRenderNameTagsStrings, config.getForceRenderNameTagsString())
                 .setDefaultValue(defaults.getForceRenderNameTagsString())
                 .setTooltip(Component.translatable("config.generic.misc.name_tags.tooltip"))
                 .setSaveConsumer(config::setForceRenderNameTags);
@@ -131,26 +81,24 @@ public class ScreenBuilder {
                 .setTooltip(Component.translatable("config.generic.misc.only_creative.tooltip"))
                 .setSaveConsumer(n -> config.onlyEnableInCreative = n);
 
-
         SubCategoryBuilder subCatTargetedBuilder = entryBuilder.startSubCategory(Component.translatable("config.generic.targeted.title"));
         subCatTargetedBuilder.setTooltip(Component.translatable("config.generic.targeted.tooltip"));
-        subCatTargetedBuilder.add(toggleTargetAll.build());
-        subCatTargetedBuilder.add(toggleTargetPlayers.build());
-        subCatTargetedBuilder.add(toggleTargetMonster.build());
-        subCatTargetedBuilder.add(toggleTargetVillager.build());
-        subCatTargetedBuilder.add(toggleTargetAnimals.build());
-        subCatTargetedBuilder.add(toggleTargetObjects.build());
+        subCatTargetedBuilder.add(targetToggle(entryBuilder, config, defaults, "all", EntityTargetGroup.ALL).build());
+        subCatTargetedBuilder.add(targetToggle(entryBuilder, config, defaults, "players", EntityTargetGroup.PLAYER).build());
+        subCatTargetedBuilder.add(targetToggle(entryBuilder, config, defaults, "monster", EntityTargetGroup.MONSTER).build());
+        subCatTargetedBuilder.add(targetToggle(entryBuilder, config, defaults, "villager", EntityTargetGroup.VILLAGER).build());
+        subCatTargetedBuilder.add(targetToggle(entryBuilder, config, defaults, "animals", EntityTargetGroup.ANIMAL).build());
+        subCatTargetedBuilder.add(targetToggle(entryBuilder, config, defaults, "objects", EntityTargetGroup.OBJECT).build());
         subCatTargetedBuilder.setExpanded(subCatTargeted != null && subCatTargeted.isExpanded());
         subCatTargeted = subCatTargetedBuilder.build();
 
         SubCategoryBuilder subCatMiscBuilder = entryBuilder.startSubCategory(Component.translatable("config.generic.misc.title"));
-        subCatMiscBuilder.add(toggleForceRenderNameTags.build());
+        subCatMiscBuilder.add(selectorForceRenderNameTags.build());
         subCatMiscBuilder.add(toggleRemoveBlindness.build());
         subCatMiscBuilder.add(toggleExposeBarriers.build());
         subCatMiscBuilder.add(toggleOnlyEnableInCreative.build());
         subCatMiscBuilder.setExpanded(subCatMisc != null && subCatMisc.isExpanded());
         subCatMisc = subCatMiscBuilder.build();
-
 
         catGeneric.addEntry(toggleEnabled.build());
         catGeneric.addEntry(sliderAlpha.build());
@@ -159,6 +107,15 @@ public class ScreenBuilder {
         catGeneric.addEntry(subCatMisc);
 
         return builder.build();
+    }
+
+    /**
+     * Creates a boolean toggle for an entity target group.
+     */
+    private static BooleanToggleBuilder targetToggle(ConfigEntryBuilder entryBuilder, Config config, Config defaults, String key, int group) {
+        return entryBuilder.startBooleanToggle(Component.translatable("config.generic.targeted." + key + ".title"), config.isGroupTargeted(group))
+                .setDefaultValue(defaults.isGroupTargeted(group))
+                .setSaveConsumer(n -> config.setEntityTargetGroup(group, n));
     }
 
     public static void openConfigScreen(Minecraft client) {
