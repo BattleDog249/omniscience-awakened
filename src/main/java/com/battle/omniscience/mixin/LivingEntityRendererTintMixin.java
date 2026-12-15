@@ -24,7 +24,7 @@ public abstract class LivingEntityRendererTintMixin {
     /**
      * Applies the configured alpha to the model tint of revealed invisible entities.
      */
-    @Inject(at = @At("RETURN"), method = "getModelTint(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;)I")
+    @Inject(at = @At("RETURN"), method = "getModelTint(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;)I", cancellable = true)
     private void onGetModelTint(LivingEntityRenderState renderState, CallbackInfoReturnable<Integer> cir) {
         Config config = ConfigManager.getConfig();
         if (!config.isEnabled()) {

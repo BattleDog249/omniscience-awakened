@@ -5,7 +5,7 @@ mod.group = "com.battle"
 mod.version = "1.3.1"
 
 deps.fabric_loader = "0.20.1"
-loomx.loom_version = "1.20.0-alpha.37"
+loomx.loom_version = "1.20.2"
 
 ["26.1"]
 # Mod compatibility range in fabric.mod.json
@@ -15,7 +15,7 @@ mod.mc_compat = ">=26.1 <=26.1.2"
 mod.mc_releases = ["26.1", "26.1.1", "26.1.2"]
 
 # Per-version dependencies
-deps.fabric_api = "0.155.3+26.1.2"
+deps.fabric_api = "0.155.5+26.1.2"
 deps.cloth_config = "26.1.154"
 deps.mod_menu = "18.0.2"
 
@@ -27,7 +27,7 @@ mod.mc_compat = "26.2"
 mod.mc_releases = ["26.2"]
 
 # Per-version dependencies
-deps.fabric_api = "0.161.0+26.2"
+deps.fabric_api = "0.161.2+26.2"
 deps.cloth_config = "26.2.155"
 deps.mod_menu = "20.0.3"
 
@@ -39,18 +39,18 @@ mod.mc_compat = "26.3"
 mod.mc_releases = ["26.3"]
 
 # Per-version dependencies
-deps.fabric_api = "0.166.2+26.3"
+deps.fabric_api = "0.169.4+26.3"
 deps.cloth_config = "26.3.159"
 deps.mod_menu = "21.0.1"
 
 ["26.4"]
 # Mod compatibility range in fabric.mod.json
-mod.mc_compat = "26.4"
+mod.mc_compat = ">=26.4 <=26.4.1-rc-1"
 
 # List of releases to be marked compatible on Modrinth/Curseforge
-mod.mc_releases = ["26.4"]
+mod.mc_releases = ["26.4", "26.4.1-rc-1"]
 
 # Per-version dependencies
-deps.fabric_api = "0.169.2+26.4"
-deps.cloth_config = "26.4.162"
+deps.fabric_api = "0.169.4+26.4.1"
+deps.cloth_config = "26.4.173"
 deps.mod_menu = "22.0.0-rc.1"

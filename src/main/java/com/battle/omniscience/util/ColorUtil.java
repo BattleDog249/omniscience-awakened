@@ -1,7 +1,7 @@
 package com.battle.omniscience.util;
 
 /**
- * Helpers for manipulating packed ARGB color ints.
+ * Helper for manipulating packed ARGB color ints.
  */
 public final class ColorUtil {
 
@@ -16,10 +16,7 @@ public final class ColorUtil {
      * @return the color with the replaced alpha channel
      */
     public static int withAlpha(int argb, int alpha) {
-        alpha = Math.max(0, Math.min(255, alpha));
-        int red = (argb >> 16) & 0xFF;
-        int green = (argb >> 8) & 0xFF;
-        int blue = argb & 0xFF;
-        return (alpha << 24) | (red << 16) | (green << 8) | blue;
+        int clampedAlpha = Math.max(0, Math.min(255, alpha));
+        return (argb & 0x00FFFFFF) | (clampedAlpha << 24);
     }
 }
